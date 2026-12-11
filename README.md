@@ -22,4 +22,10 @@ Instead of a singular path to organize Nodes like what you would see in a Linked
 BSTs are a special type of tree that organize Nodes in a hierarchical manner. Data that is smaller than the root node gets put on the left - data greater than the root node gets put on the right.
 This logic applies to the children of the root node, and the children of those children, and so on. 
 
-Organizing Nodes in this way makes searching, insertion, and deletion easier at O(logn) if the BST is balanced. We don't have to inspect every node because we know that the data is ordered. At each iteration we will be searching through n/2 many nodes as the previous iteration.
+Organizing Nodes this way makes searching, insertion, and deletion more efficient when the BST is balanced.
+Unlike a Linked List, we don't necessarily have to inspect every Node. Because the data is ordered, each comparison allows us to eliminate one branch of the tree.
+In a balanced BST, the number of remaining candidates is approximately halved with each step:
+
+n  →  n/2  →  n/4  →  n/8  →  ...
+
+This results in logarithmic time complexity: O(log n).
