@@ -2,7 +2,7 @@
 //
 
 /*
-
+OUR BINARY TREE
          10
     6           15
  3    8      11    20
@@ -29,6 +29,12 @@ private:
     Node* root;
     queue<int> levels;
 
+//SEARCH FOR A NODE
+/*
+    clarification -
+    Node* root is the CURRENT root node that is being inspected (before branching off to root->left or root->right). 
+    Therefore, we must inspect the CURRENT root node before branching off if we have to. 
+*/
     bool find(int value, Node* root) {
         bool result = false;
 
@@ -50,26 +56,7 @@ private:
         return result;
     }
 
-    /*
-    clarification -
-    Node* root isn't actually the root node of the bst (though it always starts off the way).
-    rather, it is the CURRENT root node that is being inspected (before branching off to root->left or root->right). 
-    Therefore, we must inspect the CURRENT root node before branching off if we have to. 
-
-    purpose - 
-    inserts a node if the current root node being inspected is empty (in which case, we have a space to insert a new root node).
-    If we have not found an empty space to create a new node, we must find one by iterating through the BST.
-
-    While iterating through the BST, we must keep track of the last position we visited. This was not important in the find() function because we are not making any changes in the BST.
-    Here, the structure of the BST will change and making that change requires us to keep track of where exactly this node will be located. 
-    
-    For that reason, each time we recursively call insert(), we must keep track of the path we are taking. 
-    This requires the function to return a Node*, or a location of the last node visited.
-
-    Once the node is created in a nullptr space, we need to exit the function. By this point in time, we will have created the links that relate this new node to the rest of the BST.
-    We then return the node. The helper public function below gives the function a starting point to always relate the new Node with the main root of the BST.
-    
-    */
+    // explanation below of how this function works
     Node* insert(int value, Node* root) {
         if (root == nullptr) {
             cout << "new Node: " << value << endl;
@@ -87,7 +74,19 @@ private:
         return root;
 
     }
+    /*
+    this function inserts a node if the current root node inspected is empty (in which case, we have a space to insert a new root node).
+    If we have not found an empty space to create a new node, we must find one by iterating through the BST.
 
+    While iterating through the BST, we must keep track of the last position we visited. This was not important in the find() function because we are not making any changes in the BST.
+    Here, the structure of the BST will change and making that change requires us to keep track of where exactly this node will be located. 
+    
+    For that reason, each time we recursively call insert(), we must keep track of the path we are taking. 
+    This requires the function to return a Node*, or a location of the last node visited.
+
+    Once the node is created in a nullptr space, we need to exit the function. By this point in time, we will have created the links that relate this new node to the rest of the BST.
+    We then return the node. The helper public function below gives the function a starting point to always relate the new Node with the main root of the BST.
+    */
 
 public:
     BST() {
@@ -135,6 +134,8 @@ public:
     //          10
     //    6           15
     //    3    8      11    20
+
+//BREADTH FIRST SEARCH
     vector<int> BFSearch() {
         queue<Node*> q{};
         vector<int> results{};
@@ -190,14 +191,3 @@ int main()
     
     
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
